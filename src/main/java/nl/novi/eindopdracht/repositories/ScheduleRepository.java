@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface ScheduleRepository extends JpaRepository<ScheduleEntity,Long> {
     List<ScheduleEntity> findByUserCaregiverId(Long caregiverId);
+    List<ScheduleEntity> findByUserId(Long userId);
 }

@@ -4,6 +4,7 @@ import nl.novi.eindopdracht.dtos.schedule.ScheduleRequestDto;
 import nl.novi.eindopdracht.dtos.schedule.ScheduleResponseDto;
 import nl.novi.eindopdracht.entities.ScheduleEntity;
 import nl.novi.eindopdracht.entities.UserEntity;
+import nl.novi.eindopdracht.enums.Role;
 import nl.novi.eindopdracht.exceptions.RecordNotFoundException;
 import nl.novi.eindopdracht.mappers.ScheduleMapper;
 import nl.novi.eindopdracht.repositories.ScheduleRepository;
@@ -49,14 +50,18 @@ public class ScheduleService {
     public List<ScheduleResponseDto> getAllSchedules(Authentication authentication) {
         UserEntity currentUser = userService.getCurrentUser(authentication);
 
-        List<ScheduleEntity> schedules = scheduleRepository.findByUserCaregiverId(currentUser.getId());
-        List<ScheduleResponseDto> scheduleResponseDtos = new ArrayList<>();
+        List<ScheduleEntity> schedules;
+        if (currentUser.getRole() == Role.CLIENT) {
+            schedules = scheduleRepository.findByUserId(currentUser.getId());
+        } else {
+            schedules = scheduleRepository.findByUserCaregiverId(currentUser.getId());
+        }
 
+        List<ScheduleResponseDto> scheduleResponseDtos = new ArrayList<>();
         for (ScheduleEntity schedule : schedules) {
             scheduleResponseDtos.add(scheduleMapper.transferToDto(schedule));
         }
         return scheduleResponseDtos;
-
     }
 
     public ScheduleResponseDto getScheduleById(Long id, Authentication authentication) {

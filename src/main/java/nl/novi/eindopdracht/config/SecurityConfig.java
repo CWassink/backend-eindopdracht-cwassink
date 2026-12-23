@@ -49,7 +49,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/tasks/{id}/pictogram").hasAnyAuthority("CAREGIVER", "CLIENT")
                         .requestMatchers(HttpMethod.GET,"/schedules/{id}/pdf").hasAnyAuthority("CAREGIVER", "CLIENT")
                         .requestMatchers(HttpMethod.POST, "/schedules").hasAuthority("CAREGIVER")
-                        .requestMatchers(HttpMethod.GET, "/schedules").hasAuthority("CAREGIVER")
+                        .requestMatchers(HttpMethod.GET, "/schedules").hasAnyAuthority("CAREGIVER", "CLIENT")
                         .requestMatchers(HttpMethod.PUT, "/schedules/{id}").hasAuthority("CAREGIVER")
                         .requestMatchers(HttpMethod.GET, "/schedules/{id}").hasAnyAuthority("CAREGIVER","CLIENT")
                         .requestMatchers(HttpMethod.DELETE, "/schedules/{id}").hasAuthority("CAREGIVER")
