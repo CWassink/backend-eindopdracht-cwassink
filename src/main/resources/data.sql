@@ -2,8 +2,8 @@ INSERT INTO users(username,name,role ) VALUES ('caregiver1', 'Pietje', 'CAREGIVE
 INSERT INTO users(username,name,role, caregiver_id ) VALUES ('client1','Marie','CLIENT',1 );
 INSERT INTO users(username,name,role, caregiver_id ) VALUES ('client2','Kees','CLIENT',1 );
 
-INSERT INTO schedules (date, user_id, name) VALUES ('2026-10-20', 2, 'schooldag');
-INSERT INTO schedules (date, user_id, name) VALUES ('2026-10-10', 3, 'weekend');
+INSERT INTO schedules (date, user_id, name) VALUES (CURRENT_DATE, 2, 'schooldag');
+INSERT INTO schedules (date, user_id, name) VALUES (CURRENT_DATE, 3, 'weekend');
 
 INSERT INTO progress_reports (status) VALUES ('OPEN');
 INSERT INTO progress_reports (status) VALUES ('BEZIG');
