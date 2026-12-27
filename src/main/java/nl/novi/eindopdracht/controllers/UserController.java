@@ -11,6 +11,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/users")
@@ -31,6 +33,11 @@ public class UserController {
         return ResponseEntity.ok(responseDto);
 
     }
+
+@GetMapping("/clients")
+public ResponseEntity<List<UserResponseDto>> getClients(Authentication authentication) {
+    return ResponseEntity.ok(userService.getClients(authentication));
+}
 
 @PostMapping("/clients")
     public ResponseEntity<UserResponseDto> linkClient(@Valid @RequestBody ClientRequestDto clientRequestDto, Authentication authentication){

@@ -62,6 +62,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/users/me").hasAnyAuthority("CAREGIVER", "CLIENT")
                         .requestMatchers(HttpMethod.POST, "/users/clients").hasAuthority("CAREGIVER")
                         .requestMatchers(HttpMethod.POST, "/users/clients/new").hasAuthority("CAREGIVER")
+                        .requestMatchers(HttpMethod.GET, "/users/clients").hasAuthority("CAREGIVER")
                         .anyRequest().denyAll())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .build();
