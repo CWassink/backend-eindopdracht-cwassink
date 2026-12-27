@@ -14,6 +14,9 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Transactional
 @Service
 public class UserService {
@@ -95,5 +98,15 @@ public class UserService {
 
         UserEntity savedClient = userRepository.save(newClient);
         return userMapper.transferToDto(savedClient);
+    }
+    public List<UserResponseDto> getClients(Authentication authentication) {
+        UserEntity caregiver = getCurrentUser(authentication);
+        List<UserEntity> clients = userRepository.findByCaregiverId(caregiver.getId());
+
+        List<UserResponseDto> clientDtos = new ArrayList<>();
+        for (UserEntity client : clients) {
+            clientDtos.add(userMapper.transferToDto(client));
+        }
+        return clientDtos;
     }
 }

@@ -242,5 +242,31 @@ class UserServiceTest {
         verify(userRepository, times(1)).save(any(UserEntity.class));
     }
 
+    @Test
+    public void getClients_shouldReturnClientsOfCaregiver() {
+        // Arrange
+        UserEntity caregiver = new UserEntity();
+        caregiver.setId(1L);
+        caregiver.setUsername("caregiver1");
+
+        UserEntity client = new UserEntity();
+        client.setUsername("client1");
+        client.setRole(Role.CLIENT);
+
+        UserResponseDto expectedDto = new UserResponseDto();
+
+        when(authentication.getName()).thenReturn("caregiver1");
+        when(userRepository.findByUsername("caregiver1")).thenReturn(Optional.of(caregiver));
+        when(userRepository.findByCaregiverId(1L)).thenReturn(List.of(client));
+        when(userMapper.transferToDto(client)).thenReturn(expectedDto);
+
+        // Act
+        List<UserResponseDto> result = userService.getClients(authentication);
+
+        // Assert
+        assertEquals(1, result.size());
+        assertEquals(expectedDto, result.get(0));
+    }
+
 }
 
