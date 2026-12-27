@@ -14,9 +14,11 @@ import nl.novi.eindopdracht.repositories.ScheduleRepository;
 import nl.novi.eindopdracht.repositories.TaskRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
+@Transactional
 @Service
 public class TaskService {
     private final TaskRepository taskRepository;

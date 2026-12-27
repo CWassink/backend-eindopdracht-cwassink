@@ -11,10 +11,12 @@ import nl.novi.eindopdracht.repositories.ScheduleRepository;
 import nl.novi.eindopdracht.repositories.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Transactional
 @Service
 public class ScheduleService {
 
