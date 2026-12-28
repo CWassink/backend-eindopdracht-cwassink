@@ -168,7 +168,7 @@ eindopdracht/
       export KEYCLOAK_CLIENT_SECRET=jouw-secret
       ```
 
-   > **Let op:** Deze instelling is tijdelijk en geldt alleen voor dat specifieke terminalvenster. Sluit je het venster of open je een nieuwe terminal, dan moet je de variabele opnieuw instellen.
+   > **Let op:** Deze instelling is tijdelijk en geldt alleen voor dat specifieke terminalvenster. Sluit je het venster of open je een nieuwe terminal, dan moet je de variabele opnieuw instellen. Zonder deze variabele start de backend wel, maar werkt **Kind toevoegen** niet.
 
 ## 5. De applicatie starten
 
@@ -233,7 +233,8 @@ eindopdracht/
 2. **Token ophalen & endpoints testen**
     * Open in Postman het tabblad **Authorization**, kies als type **OAuth 2.0** en vraag een nieuw access token op via Keycloak.
     * **Let op:** Een opgehaald token is **30 minuten** geldig. Verlopen tokens geven een `401 Unauthorized`-melding; vraag in dat geval een nieuw token aan.
-
+3. **Pictogram uploaden**
+   Wil je een pictogram uploaden (via de app of via Postman)? In de frontend-repo staat de map `voorbeeldpictogrammen` met afbeeldingen die je hiervoor kunt gebruiken.
 
 ## 7. Testgebruikers & Rollen
 
@@ -248,5 +249,6 @@ Alle testgebruikers hebben het wachtwoord: wachtwoord
 | `client2` | Kees   | `CLIENT` |
 ### Rechten per rol
 
+* Iemand die zicht registreert krijgt automatisch de rol "Caregiver" Kinderen maak je aan via de app, met Kind toevoegen.
 * **CAREGIVER:** Mag kinderen toevoegen, dagschema's en taken aanmaken, pictogrammen uploaden, voortgang bekijken en een PDF van het schema downloaden.
 * **CLIENT:** Mag het eigen dagschema bekijken, subtaken afvinken en taken afronden.
