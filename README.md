@@ -42,7 +42,7 @@ Na het afvinken van de subtaken kan er gedrukt worden op de knop "Taak klaar!" w
 er kort confetti in beeld komt met een tekst "Goed gedaan!".
 
 
-Inloggen gebeurd via Keycloak, daar worden eveneens de rollen gekoppeld.
+Inloggen gebeurt via Keycloak, daar worden eveneens de rollen gekoppeld.
 
 
 
