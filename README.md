@@ -240,15 +240,16 @@ eindopdracht/
 
 De onderstaande testaccounts zijn opgenomen in de Keycloak realm-export (`DagKompas-realm.json`) en gekoppeld aan de testdata in `data.sql`:
 
-Alle testgebruikers hebben het wachtwoord: wachtwoord
+Alle testgebruikers hebben het wachtwoord: `wachtwoord`
 
 | Gebruikersnaam | Naam   | Rol |
 | :--- |:-------| :--- |
 | `caregiver1` | Pietje  | `CAREGIVER` |
 | `client1` | Marie  | `CLIENT` |
 | `client2` | Kees   | `CLIENT` |
+
 ### Rechten per rol
 
-* Iemand die zicht registreert krijgt automatisch de rol "Caregiver" Kinderen maak je aan via de app, met Kind toevoegen.
+* Iemand die zich registreert, krijgt automatisch de rol "Caregiver". Kinderen maak je aan via de app, met Kind toevoegen.
 * **CAREGIVER:** Mag kinderen toevoegen, dagschema's en taken aanmaken, pictogrammen uploaden, voortgang bekijken en een PDF van het schema downloaden.
 * **CLIENT:** Mag het eigen dagschema bekijken, subtaken afvinken en taken afronden.
