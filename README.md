@@ -228,7 +228,7 @@ eindopdracht/
 ### 6.2 Handmatig testen met Postman
 
 1. **Collectie importeren**
-   Importeer de Postman-collectie voor dit project in Postman. *(Zie de API-documentatie voor het bestand en de exacte instellingen.)*
+   Importeer de Postman-collectie DagKompas API.postman_collection.json uit de map postman/ van dit project. (Zie de API-documentatie voor de exacte instellingen.)*
 
 2. **Token ophalen & endpoints testen**
     * Open in Postman het tabblad **Authorization**, kies als type **OAuth 2.0** en vraag een nieuw access token op via Keycloak.
