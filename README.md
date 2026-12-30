@@ -99,10 +99,7 @@ eindopdracht/
 1. **Database aanmaken**
    Maak in PostgreSQL een nieuwe, lege database aan met de naam `eindopdracht`. Dit kan op twee manieren:
     * **Via pgAdmin:** Klik met de rechtermuisknop op *Databases* → kies *Create* → *Database...* → vul bij *Database* de naam `eindopdracht` in en klik op *Save*.
-    * **Via de terminal (psql):** Voer het volgende SQL-commando uit:
-      ```sql
-      CREATE DATABASE eindopdracht;
-      ```
+   * **Via SQL Shell (psql):** open *SQL Shell (psql)* via het startmenu (wordt met PostgreSQL meegeïnstalleerd). Druk bij Server, Database, Port en Username op Enter om de standaardwaarden te gebruiken, vul je PostgreSQL-wachtwoord in, en voer dan uit:
 
 2. **Inloggegevens controleren**
    De applicatie gaat standaard uit van de gebruiker `postgres` op poort `5432`. Gebruik je een andere gebruikersnaam, poort of een eigen wachtwoord? Pas deze gegevens dan aan in `src/main/resources/application.properties`:
@@ -180,6 +177,7 @@ eindopdracht/
    ```bash
    cd pad/naar/de/backend
    ```
+   > **Tip:** open de terminal direct in de juiste map door in de Verkenner de backend-map te openen, `cmd` in de adresbalk te typen en op Enter te drukken. Heb je het project als zip gedownload, dan heet de map `backend-eindopdracht-cwassink-main` (soms staat die map na het uitpakken dubbel genest).
 
 3. **Start de backend**
    Voer het startcommando voor jouw besturingssysteem uit:
